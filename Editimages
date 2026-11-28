@@ -1,227 +1,350 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simple Photo Editor</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #141414;
-      color: #f4f4f5;
-      margin: 0;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-    .editor {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      max-width: 960px;
-      width: 100%;
-      background: #1f1f23;
-      padding: 20px;
-      border-radius: 12px;
-      box-sizing: border-box;
-    }
-    .controls {
-      flex: 1 1 260px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .control-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    label {
-      font-size: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-    }
-    input[type="range"] {
-      width: 100%;
-      cursor: pointer;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-    button {
-      padding: 8px 12px;
-      border: none;
-      border-radius: 6px;
-      background: #27272a;
-      color: #fff;
-      cursor: pointer;
-      font-size: 0.875rem;
-    }
-    button:hover {
-      background: #3f3f46;
-    }
-    button.primary {
-      background: #2563eb;
-    }
-    button.primary:hover {
-      background: #1d4ed8;
-    }
-    .preview {
-      flex: 2 1 420px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #09090b;
-      border-radius: 8px;
-      min-height: 320px;
-      overflow: hidden;
-      padding: 12px;
-    }
-    canvas {
-      max-width: 100%;
-      max-height: 70vh;
-      border-radius: 4px;
-    }
-  </style>
-</head>
-<body>
-  <h1>Photo Editor</h1>
+  <head>
+    <meta charset="utf-8">
+    <title>JavaScript Image Editor</title>
 
-  <div class="editor">
-    <div class="controls">
-      <input type="file" id="upload" accept="image/*" />
+    <meta name="description" content="A demonstration of a basic image editor in JavaScript.">
+    <meta name="author" content="Brian Grinstead">
 
-      <div class="control-group">
-        <label>Brightness <span id="brightnessVal">100%</span></label>
-        <input type="range" id="brightness" min="0" max="200" value="100" />
+    <!-- build:css css/all.min.css -->
+    <link href="css/bootstrap.css" rel="stylesheet">
+    <link href="css/ui.css" rel="stylesheet" />
+    <link href="css/app.css" rel="stylesheet">
+    <link href="css/jquery.Jcrop.css" rel="stylesheet">
+    <!-- endbuild -->
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <link rel="shortcut icon" href="img/favicon.ico">
+  </head>
+
+  <body>
+
+
+    <div class="container-fluid">
+
+<!--
+
+                    <form class="form-vertical">
+                      <fieldset>
+                        <div class="control-group">
+                          <label class="control-label" for="selectConstraint">Actual Size</label>
+                          <div class="controls">
+                            <input type='text' class='small' value='200' /> x <input type='text' class='small' value='300' />
+                          </div>
+                        </div>
+                        <div class="form-actions">
+                          <button class="btn btn-primary btn-apply">Apply</button>
+                          <button class="btn btn-cancel">Cancel</button>
+                        </div>
+
+                      </fieldset>
+                    </form>
+-->
+
+
+    <section id="collapse">
+      <div class="page-header">
+        <h1>JavaScript Image Editing <small>by <a href='http://twitter.com/bgrins'>@bgrins</a></small></h1>
       </div>
+      <div class="row">
+        <div class="span3 columns">
+          <div class="accordion" id="accordion-controls">
 
-      <div class="control-group">
-        <label>Contrast <span id="contrastVal">100%</span></label>
-        <input type="range" id="contrast" min="0" max="200" value="100" />
-      </div>
+            <div class="accordion-group">
+              <div class="accordion-heading">
+                <a class="accordion-toggle btn" data-toggle="collapse" data-parent="#accordion-controls" href="#control-crop">
+                  Crop
+                </a>
+              </div>
+              <div id="control-crop" class="accordion-body collapse">
 
-      <div class="control-group">
-        <label>Saturation <span id="saturateVal">100%</span></label>
-        <input type="range" id="saturate" min="0" max="200" value="100" />
-      </div>
+                <form class="form-vertical">
+                  <fieldset>
+                    <div class="control-group">
+                      <div class="controls">
+                        <select id="selectConstraint">
+                          <option>No Constraint</option>
+                          <option>1</option>
+                          <option>2</option>
+                          <option>3</option>
+                          <option>4</option>
+                          <option>5</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="control-group">
+                      <label class="control-label" for="selectConstraint">Actual Size</label>
+                      <div class="controls">
+                        <input type='text' class='small' value='200' /> x <input type='text' class='small' value='300' />
+                      </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="controls">
+                          <label class="checkbox">
+                            <input type="checkbox" id="optionsCheckbox2" value="option1">
+                            Scale This Photo
+                          </label>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                      <button class="btn btn-primary btn-apply">Apply</button>
+                      <button class="btn btn-cancel">Cancel</button>
+                    </div>
+                  </fieldset>
+                </form>
+              </div>
+            </div>
+            <div class="accordion-group">
+              <div class="accordion-heading">
+                <a class="accordion-toggle btn" data-toggle="collapse" data-parent="#accordion-controls" href="#control-rotate">
+                  Rotate
+                </a>
+              </div>
+              <div id="control-rotate" class="accordion-body collapse">
+                <div class="accordion-inner">
+                    <form class="form-vertical">
+                      <fieldset>
+                        <div class="control-group">
 
-      <div class="control-group">
-        <label>Grayscale <span id="grayscaleVal">0%</span></label>
-        <input type="range" id="grayscale" min="0" max="100" value="0" />
-      </div>
+                            <a class='btn btn-apply' data-action="rotateRight" rel="tooltip" data-original-title="Rotate Right">
+                              <span class="ui-icon ui-icon-arrowrefresh-1-s"></span>
+                            </a>
+                            <a class='btn btn-apply' data-action="rotateLeft" rel="tooltip" data-original-title="Rotate Left">
+                              <span class="ui-icon ui-icon-arrowrefresh-1-e"></span>
+                            </a>
+                            <a class='btn btn-apply' data-action="flipv" rel="tooltip" data-original-title="Flip Horizontally" data-toggle="button">
+                              <i class=" icon-resize-horizontal"></i>
+                            </a>
+                            <a class='btn btn-apply' data-action="fliph" rel="tooltip" data-original-title="Flip Vertically" data-toggle="button">
+                              <i class=" icon-resize-vertical"></i>
+                            </a>
+                        </div>
+                        <div class="form-actions">
+                          <button class="btn btn-primary btn-apply">Apply</button>
+                          <button class="btn btn-cancel">Cancel</button>
+                        </div>
+                      </fieldset>
+                    </form>
 
-      <div class="actions">
-        <button id="rotateLeft">Rotate Left</button>
-        <button id="rotateRight">Rotate Right</button>
-        <button id="reset">Reset</button>
-        <button class="primary" id="download">Download</button>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-group">
+              <div class="accordion-heading">
+                <a class="accordion-toggle btn" data-toggle="collapse" data-parent="#accordion-controls" href="#control-exposure">
+                  Exposure
+                </a>
+              </div>
+              <div id="control-exposure" class="accordion-body collapse">
+                <div class="accordion-inner">
+                    <form class="form-vertical">
+                      <fieldset>
+                        <div class="control-group">
+                          <label class="control-label" for="selectConstraint">Actual Size</label>
+                          <div class="controls">
+                            <input type='text' class='small' value='200' /> x <input type='text' class='small' value='300' />
+                          </div>
+                        </div>
+                        <div class="form-actions">
+                          <button class="btn btn-primary btn-apply">Apply</button>
+                          <button class="btn btn-cancel">Cancel</button>
+                        </div>
+                      </fieldset>
+                    </form>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-group">
+              <div class="accordion-heading">
+                <a class="accordion-toggle btn" data-toggle="collapse" data-parent="#accordion-controls" href="#control-colors">
+                  Colors
+                </a>
+              </div>
+              <div id="control-colors" class="accordion-body collapse">
+                <div class="accordion-inner">
+                    <form class="form-vertical">
+                      <fieldset>
+                        <div class="control-group">
+                          <label class="control-label" for="selectConstraint">Actual Size</label>
+                          <div class="controls">
+                            <input type='text' class='small' value='200' /> x <input type='text' class='small' value='300' />
+                          </div>
+                        </div>
+                        <div class="form-actions">
+                          <button class="btn btn-primary btn-apply">Apply</button>
+                          <button class="btn btn-cancel">Cancel</button>
+                        </div>
+                      </fieldset>
+                    </form>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-group">
+              <div class="accordion-heading">
+                <a class="accordion-toggle btn" data-toggle="collapse" data-parent="#accordion-controls" href="#control-sharpen">
+                  Sharpen
+                </a>
+              </div>
+              <div id="control-sharpen" class="accordion-body collapse">
+                <div class="accordion-inner">
+                    <form class="form-vertical">
+                      <fieldset>
+                        <div class="control-group">
+                          <label class="control-label" for="selectConstraint">Actual Size</label>
+                          <div class="controls">
+                            <input type='text' class='small' value='200' /> x <input type='text' class='small' value='300' />
+                          </div>
+                        </div>
+                        <div class="form-actions">
+                          <button class="btn btn-primary btn-apply">Apply</button>
+                          <button class="btn btn-cancel">Cancel</button>
+                        </div>
+                      </fieldset>
+                    </form>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-group">
+              <div class="accordion-heading">
+                <a class="accordion-toggle btn" data-toggle="collapse" data-parent="#accordion-controls" href="#control-resize">
+                  Resize
+                </a>
+              </div>
+              <div id="control-resize" class="accordion-body collapse">
+                <div class="accordion-inner">
+                    <form class="form-vertical">
+                      <fieldset>
+
+                        <div class="control-group">
+                          <label class="control-label" for="selectConstraint">New Dimensions</label>
+                          <div class="controls">
+                            <input type='text' id='resize-x' class='small' /> x <input  id='resize-y' type='text' class='small' />
+                          </div>
+                        </div>
+                        <div class="control-group">
+                            <div class="controls">
+                              <label class="checkbox">
+                                <input type="checkbox" id="resize-percentages">
+                                Use Percentages
+                              </label>
+                            </div>
+                            <div class="controls">
+                              <label class="checkbox">
+                                <input type="checkbox" id="resize-proportions">
+                                Keep Proportions
+                              </label>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                          <button class="btn btn-primary btn-apply">Apply</button>
+                          <button class="btn btn-cancel">Cancel</button>
+                        </div>
+                      </fieldset>
+                    </form>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
       </div>
+    </section>
+
+    <div id='app-container'>
+        <div id='layer-tabs' class="btn-group" data-toggle="buttons-radio">
+            <a class="btn active" data-layerid='-1'>Start Page</a>
+        </div>
+        <div id='app-scroller'>
+        <section id="main" class="flexbox">
+            <section id="box-1" class="flexbox">
+            </section>
+            <section id="box-2" class="flexbox">
+                <div id='app-img'>
+                    <div class='layer active' data-layerid='-1'>
+                        <h2>Drag an image in here!!</h2>
+                        <input type='file' id='pick-file' multiple webkitdirectory />
+                        <h2>Or, Choose a Sample Image Below</h2>
+                        <ul id='sample-photos'></ul>
+                    </div>
+                </div>
+            </section>
+            <section id="box-3" class="flexbox">
+            </section>
+        </section>
+
+        </div>
+
+        <div id='zoom-container'>
+            <div id='zoom-preview'>
+              <div class='img'>
+                <div id='zoom-preview-handle'></div>
+              </div>
+            </div>
+            <div class="btn-group" data-toggle="buttons-radio">
+                <button class='btn active' id='zoomCustom'>zoom</button>
+                <button class='btn' id='zoomFit'>fit</button>
+            </div>
+            <div id='zoom'></div>
+        </div>
     </div>
 
-    <div class="preview">
-      <canvas id="canvas"></canvas>
+      <footer class="footer">
+        <!--<p class="pull-right"><a href="#">Back to top</a></p>
+        <p>.</p>-->
+      </footer>
+
+        <div id='compatibility-error'>
+            Your browser does not support the features needed for this demo, notably HTML canvas.
+            Sorry :(
+        </div>
+        <div id='debug'>
+			<label>X1 <input type="text" size="4" id="x1" name="x1" /></label>
+			<label>Y1 <input type="text" size="4" id="y1" name="y1" /></label>
+			<label>X2 <input type="text" size="4" id="x2" name="x2" /></label>
+			<label>Y2 <input type="text" size="4" id="y2" name="y2" /></label>
+			<label>W <input type="text" size="4" id="w" name="w" /></label>
+			<label>H <input type="text" size="4" id="h" name="h" /></label>
+        </div>
     </div>
-  </div>
 
-  <script>
-    const upload = document.getElementById('upload');
-    const canvas = document.getElementById('canvas');
-    const ctx = canvas.getContext('2d');
+    <!-- build:js js/shared.min.js -->
+    <script src="js/shared/jquery-1.7.2.js"></script>
+    <script src="js/shared/jquery-ui.js"></script>
+    <!-- endbuild -->
 
-    const sliders = {
-      brightness: document.getElementById('brightness'),
-      contrast: document.getElementById('contrast'),
-      saturate: document.getElementById('saturate'),
-      grayscale: document.getElementById('grayscale')
-    };
+    <!-- build:js js/app.min.js -->
+    <script src="js/plugins/bootstrap.js"></script>
+    <script src="js/plugins/common.js"></script>
+    <script src="js/plugins/timeago.js"></script>
+    <script src="js/plugins/underscore.js"></script>
+    <script src="js/plugins/filereader.js"></script>
+    <script src="js/plugins/jquery.jCrop.js"></script>
+    <script src="js/plugins/pixastic.custom.js"></script>
+    <script src="js/plugins/handlebars.js"></script>
+    <script src="js/app/processor.js"></script>
+    <script src="js/app/controls.js"></script>
+    <script src="js/app/app.js"></script>
+    <!-- endbuild -->
 
-    let img = new Image();
-    let hasImage = false;
-    let rotation = 0;
+    <script type="text/javascript">
 
-    function updateLabels() {
-      document.getElementById('brightnessVal').textContent = `${sliders.brightness.value}%`;
-      document.getElementById('contrastVal').textContent = `${sliders.contrast.value}%`;
-      document.getElementById('saturateVal').textContent = `${sliders.saturate.value}%`;
-      document.getElementById('grayscaleVal').textContent = `${sliders.grayscale.value}%`;
-    }
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-8259845-1']);
+      _gaq.push(['_trackPageview']);
 
-    function render() {
-      updateLabels();
-      if (!hasImage) return;
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
 
-      const rad = (rotation * Math.PI) / 180;
-      const swapDimensions = rotation % 180 !== 0;
-      canvas.width = swapDimensions ? img.height : img.width;
-      canvas.height = swapDimensions ? img.width : img.height;
+    </script>
 
-      ctx.save();
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.filter = `
-        brightness(${sliders.brightness.value}%)
-        contrast(${sliders.contrast.value}%)
-        saturate(${sliders.saturate.value}%)
-        grayscale(${sliders.grayscale.value}%)
-      `;
-      ctx.translate(canvas.width / 2, canvas.height / 2);
-      ctx.rotate(rad);
-      ctx.drawImage(img, -img.width / 2, -img.height / 2);
-      ctx.restore();
-    }
-
-    upload.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        img = new Image();
-        img.onload = () => {
-          hasImage = true;
-          rotation = 0;
-          render();
-        };
-        img.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    Object.values(sliders).forEach((slider) => {
-      slider.addEventListener('input', render);
-    });
-
-    document.getElementById('rotateLeft').addEventListener('click', () => {
-      rotation = (rotation - 90 + 360) % 360;
-      render();
-    });
-
-    document.getElementById('rotateRight').addEventListener('click', () => {
-      rotation = (rotation + 90) % 360;
-      render();
-    });
-
-    document.getElementById('reset').addEventListener('click', () => {
-      sliders.brightness.value = 100;
-      sliders.contrast.value = 100;
-      sliders.saturate.value = 100;
-      sliders.grayscale.value = 0;
-      rotation = 0;
-      render();
-    });
-
-    document.getElementById('download').addEventListener('click', () => {
-      if (!hasImage) return;
-      const link = document.createElement('a');
-      link.download = 'edited-photo.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    });
-  </script>
-</body>
+  </body>
 </html>
