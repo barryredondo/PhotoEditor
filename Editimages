@@ -3,264 +3,224 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alex Rivera | Photo Editor & Digital Retoucher</title>
+  <title>Simple Photo Editor</title>
   <style>
-    :root {
-      --bg: #0f0f11;
-      --surface: #18181c;
-      --text: #f4f4f6;
-      --muted: #9ca3af;
-      --accent: #e5a93c;
-      --border: #27272a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-
-    /* Navigation */
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 20px 0;
-      position: sticky;
-      top: 0;
-      background: rgba(15, 15, 17, 0.9);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-    }
-    .nav { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: 1px; }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 24px; font-size: 0.95rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-
-    /* Hero */
-    .hero { padding: 80px 0 60px; text-align: center; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; margin-bottom: 16px; }
-    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 28px; font-size: 1.1rem; }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #111;
-      font-weight: 600;
-      padding: 12px 28px;
-      border-radius: 6px;
-      transition: opacity 0.2s;
-    }
-    .btn:hover { opacity: 0.9; }
-
-    /* Before & After Slider Section */
-    section { padding: 60px 0; }
-    h2 { font-size: 1.8rem; margin-bottom: 10px; }
-    .section-sub { color: var(--muted); margin-bottom: 36px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 32px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .card-body { padding: 18px; }
-    .card-title { font-weight: 600; margin-bottom: 4px; }
-    .card-desc { font-size: 0.9rem; color: var(--muted); }
-
-    /* Interactive Comparison Slider */
-    .ba-slider {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      user-select: none;
-      cursor: ew-resize;
-    }
-    .ba-slider img {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-    .ba-before {
-      clip-path: inset(0 50% 0 0);
-    }
-    .ba-divider {
-      position: absolute;
-      top: 0; bottom: 0; left: 50%;
-      width: 2px;
-      background: var(--accent);
-      pointer-events: none;
-    }
-    .ba-handle {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #111;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: bold; font-size: 14px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
-    }
-    .badge {
-      position: absolute;
-      top: 12px;
-      background: rgba(0,0,0,0.65);
-      padding: 4px 10px;
-      font-size: 0.75rem;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .badge-before { left: 12px; }
-    .badge-after { right: 12px; }
-
-    /* Services */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #141414;
+      color: #f4f4f5;
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       gap: 20px;
     }
-    .service-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 24px;
-      border-radius: 10px;
+    .editor {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      max-width: 960px;
+      width: 100%;
+      background: #1f1f23;
+      padding: 20px;
+      border-radius: 12px;
+      box-sizing: border-box;
     }
-    .service-box h3 { color: var(--accent); margin-bottom: 8px; font-size: 1.1rem; }
-    .service-box p { color: var(--muted); font-size: 0.92rem; }
-
-    /* Footer / Contact */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 50px 0;
-      text-align: center;
-      margin-top: 40px;
+    .controls {
+      flex: 1 1 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    footer p { color: var(--muted); margin: 10px 0 20px; }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    label {
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #27272a;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    button:hover {
+      background: #3f3f46;
+    }
+    button.primary {
+      background: #2563eb;
+    }
+    button.primary:hover {
+      background: #1d4ed8;
+    }
+    .preview {
+      flex: 2 1 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #09090b;
+      border-radius: 8px;
+      min-height: 320px;
+      overflow: hidden;
+      padding: 12px;
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
+  <h1>Photo Editor</h1>
 
-  <header>
-    <div class="container nav">
-      <div class="logo">ALEX<span>RETOUCH</span></div>
-      <nav class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <div class="editor">
+    <div class="controls">
+      <input type="file" id="upload" accept="image/*" />
 
-  <main class="container">
-    <section class="hero">
-      <h1>High-End Photo Editing &amp; Digital Retouching</h1>
-      <p>Natural skin retouching, commercial product cleanup, and editorial color grading for photographers, agencies, and e-commerce brands.</p>
-      <a href="#contact" class="btn">Request a Sample Edit</a>
-    </section>
-
-    <section id="work">
-      <h2>Before &amp; After Showcase</h2>
-      <p class="section-sub">Drag the slider on each image to inspect retouching details.</p>
-
-      <div class="grid">
-        <!-- Project 1 -->
-        <div class="card">
-          <div class="ba-slider">
-            <!-- AFTER IMAGE (Bottom Layer) -->
-            <img src="https://unsplash.com" alt="After Retouch" />
-            <!-- BEFORE IMAGE (Top Clipped Layer - simulated raw look via CSS filter for demo) -->
-            <img class="ba-before" style="filter: contrast(0.8) saturate(0.6) brightness(0.9);" src="https://unsplash.com" alt="Before Retouch" />
-            <span class="badge badge-before">Before</span>
-            <span class="badge badge-after">After</span>
-            <div class="ba-divider"><div class="ba-handle">&harr;</div></div>
-          </div>
-          <div class="card-body">
-            <div class="card-title">Beauty &amp; Editorial Portrait</div>
-            <div class="card-desc">Frequency separation, dodge &amp; burn, stray hair removal, and skin tone harmonization.</div>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="card">
-          <div class="ba-slider">
-            <img src="https://unsplash.com" alt="After Product Retouch" />
-            <img class="ba-before" style="filter: contrast(0.75) brightness(0.85) sepia(0.2);" src="https://unsplash.com" alt="Before Product Retouch" />
-            <span class="badge badge-before">Before</span>
-            <span class="badge badge-after">After</span>
-            <div class="ba-divider"><div class="ba-handle">&harr;</div></div>
-          </div>
-          <div class="card-body">
-            <div class="card-title">Commercial Watch Compositing</div>
-            <div class="card-desc">Dust and scratch cleanup, metallic reflection smoothing, and background isolation.</div>
-          </div>
-        </div>
+      <div class="control-group">
+        <label>Brightness <span id="brightnessVal">100%</span></label>
+        <input type="range" id="brightness" min="0" max="200" value="100" />
       </div>
-    </section>
 
-    <section id="services">
-      <h2>Retouching Services</h2>
-      <p class="section-sub">Fast turnaround times with non-destructive PSD layers delivered on request.</p>
-      <div class="services-grid">
-        <div class="service-box">
-          <h3>Beauty &amp; Fashion</h3>
-          <p>Texture-preserving skin cleanup, micro dodge &amp; burn, and editorial color grading.</p>
-        </div>
-        <div class="service-box">
-          <h3>E-Commerce &amp; Product</h3>
-          <p>Clipping paths, ghost mannequin compositing, reflection control, and color matching.</p>
-        </div>
-        <div class="service-box">
-          <h3>Real Estate &amp; Architecture</h3>
-          <p>Window pulls, vertical perspective correction, sky replacement, and HDR blending.</p>
-        </div>
+      <div class="control-group">
+        <label>Contrast <span id="contrastVal">100%</span></label>
+        <input type="range" id="contrast" min="0" max="200" value="100" />
       </div>
-    </section>
-  </main>
 
-  <footer id="contact">
-    <div class="container">
-      <h2>Let's Work Together</h2>
-      <p>Send a RAW or high-res JPEG file for a free test edit or project quote.</p>
-      <a href="mailto:hello@yourdomain.com" class="btn">hello@yourdomain.com</a>
+      <div class="control-group">
+        <label>Saturation <span id="saturateVal">100%</span></label>
+        <input type="range" id="saturate" min="0" max="200" value="100" />
+      </div>
+
+      <div class="control-group">
+        <label>Grayscale <span id="grayscaleVal">0%</span></label>
+        <input type="range" id="grayscale" min="0" max="100" value="0" />
+      </div>
+
+      <div class="actions">
+        <button id="rotateLeft">Rotate Left</button>
+        <button id="rotateRight">Rotate Right</button>
+        <button id="reset">Reset</button>
+        <button class="primary" id="download">Download</button>
+      </div>
     </div>
-  </footer>
+
+    <div class="preview">
+      <canvas id="canvas"></canvas>
+    </div>
+  </div>
 
   <script>
-    document.querySelectorAll('.ba-slider').forEach(slider => {
-      const beforeImg = slider.querySelector('.ba-before');
-      const divider = slider.querySelector('.ba-divider');
-      let isDragging = false;
+    const upload = document.getElementById('upload');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
 
-      const updateSlider = (clientX) => {
-        const rect = slider.getBoundingClientRect();
-        let pos = ((clientX - rect.left) / rect.width) * 100;
-        pos = Math.max(0, Math.min(100, pos));
-        beforeImg.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
-        divider.style.left = `${pos}%`;
+    const sliders = {
+      brightness: document.getElementById('brightness'),
+      contrast: document.getElementById('contrast'),
+      saturate: document.getElementById('saturate'),
+      grayscale: document.getElementById('grayscale')
+    };
+
+    let img = new Image();
+    let hasImage = false;
+    let rotation = 0;
+
+    function updateLabels() {
+      document.getElementById('brightnessVal').textContent = `${sliders.brightness.value}%`;
+      document.getElementById('contrastVal').textContent = `${sliders.contrast.value}%`;
+      document.getElementById('saturateVal').textContent = `${sliders.saturate.value}%`;
+      document.getElementById('grayscaleVal').textContent = `${sliders.grayscale.value}%`;
+    }
+
+    function render() {
+      updateLabels();
+      if (!hasImage) return;
+
+      const rad = (rotation * Math.PI) / 180;
+      const swapDimensions = rotation % 180 !== 0;
+      canvas.width = swapDimensions ? img.height : img.width;
+      canvas.height = swapDimensions ? img.width : img.height;
+
+      ctx.save();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.filter = `
+        brightness(${sliders.brightness.value}%)
+        contrast(${sliders.contrast.value}%)
+        saturate(${sliders.saturate.value}%)
+        grayscale(${sliders.grayscale.value}%)
+      `;
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate(rad);
+      ctx.drawImage(img, -img.width / 2, -img.height / 2);
+      ctx.restore();
+    }
+
+    upload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        img = new Image();
+        img.onload = () => {
+          hasImage = true;
+          rotation = 0;
+          render();
+        };
+        img.src = event.target.result;
       };
+      reader.readAsDataURL(file);
+    });
 
-      slider.addEventListener('mousedown', () => isDragging = true);
-      window.addEventListener('mouseup', () => isDragging = false);
-      slider.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
-      slider.addEventListener('click', (e) => updateSlider(e.clientX));
+    Object.values(sliders).forEach((slider) => {
+      slider.addEventListener('input', render);
+    });
 
-      slider.addEventListener('touchstart', () => isDragging = true, { passive: true });
-      window.addEventListener('touchend', () => isDragging = false);
-      slider.addEventListener('touchmove', (e) => {
-        if (isDragging && e.touches[0]) updateSlider(e.touches[0].clientX);
-      }, { passive: true });
+    document.getElementById('rotateLeft').addEventListener('click', () => {
+      rotation = (rotation - 90 + 360) % 360;
+      render();
+    });
+
+    document.getElementById('rotateRight').addEventListener('click', () => {
+      rotation = (rotation + 90) % 360;
+      render();
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      sliders.brightness.value = 100;
+      sliders.contrast.value = 100;
+      sliders.saturate.value = 100;
+      sliders.grayscale.value = 0;
+      rotation = 0;
+      render();
+    });
+
+    document.getElementById('download').addEventListener('click', () => {
+      if (!hasImage) return;
+      const link = document.createElement('a');
+      link.download = 'edited-photo.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
     });
   </script>
 </body>
